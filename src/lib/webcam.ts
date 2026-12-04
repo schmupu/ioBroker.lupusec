@@ -3,6 +3,7 @@ import * as http from 'http';
 import { createHttpTerminator } from 'http-terminator';
 import * as https from 'https';
 import { Tools } from './tools';
+import { registerUsedResource } from './usedResources';
 
 /**
  * Class MJPEG to JPG
@@ -153,7 +154,9 @@ export class Webcam {
                 server.on('close', () => {
                     this.adapter.log.debug(`Stopping Webcam Listining Service on ${bind}`);
                 });
-                server.listen(port, host);
+                server.listen(port, host, () => {
+                    void registerUsedResource(this.adapter, 'tcpPort', { port, bind: host });
+                });
             } catch (error: any) {
                 this.adapter.log.error(`Error: ${error.toString()}`);
             }
