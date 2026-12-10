@@ -37,6 +37,7 @@ var http = __toESM(require("http"));
 var import_http_terminator = require("http-terminator");
 var https = __toESM(require("https"));
 var import_tools = require("./tools");
+var import_usedResources = require("./usedResources");
 class MJPEGtoJPG {
   adapter;
   chunks;
@@ -169,7 +170,9 @@ class Webcam {
         server.on("close", () => {
           this.adapter.log.debug(`Stopping Webcam Listining Service on ${bind}`);
         });
-        server.listen(port, host);
+        server.listen(port, host, () => {
+          void (0, import_usedResources.registerUsedResource)(this.adapter, "tcpPort", { port, bind: host });
+        });
       } catch (error) {
         this.adapter.log.error(`Error: ${error.toString()}`);
       }

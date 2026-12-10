@@ -155,6 +155,7 @@ sudo chmod u+s `which ping`
 - (Stübi) fixing issues detected by repository checker (Issue #126)
 - (Stübi) node.js 24 will be supported (Issue #128)
 - (Stübi) add IKEA poser supply
+- (@GermanBluefox) The port of the webcam server is reported to js-controller 8, which warns when a port is used twice
 
 ### 2.0.8 (2025-04-19)
 
